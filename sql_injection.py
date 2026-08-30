@@ -2,11 +2,11 @@ import sqlite3
 
 
 def get_user(username):
-    """Vulnerable to SQL injection — Bandit B608."""
+    """Uses a bound parameter and returns only the username column."""
     conn = sqlite3.connect("users.db")
     cursor = conn.cursor()
-    query = "SELECT * FROM users WHERE username = '" + username + "'"
-    cursor.execute(query)
+    query = "SELECT username FROM users WHERE username = ?"
+    cursor.execute(query, (username,))
     return cursor.fetchall()
 
 
