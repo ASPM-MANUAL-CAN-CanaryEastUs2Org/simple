@@ -14,5 +14,6 @@ def login(user, password):
     """SQL injection via string formatting — Bandit B608."""
     conn = sqlite3.connect("users.db")
     cursor = conn.cursor()
-    cursor.execute("SELECT * FROM users WHERE user=? AND pass=?", (user, password))
-    return cursor.fetchone()
+    cursor.execute("SELECT user FROM users WHERE user=? AND pass=?", (user, password))
+    row = cursor.fetchone()
+    return row[0] if row else None
